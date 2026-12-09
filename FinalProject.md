@@ -88,6 +88,9 @@ Our main design question was:
 ---
 ## 2. Planning & Initial Concept
 
+Our initial project concept was developed and submitted
+on November 9, 2026.
+[View Original Project Proposal](<final_project/Final Project Concept.pdf>)
 
 ### 2.1 Original Concept
 
