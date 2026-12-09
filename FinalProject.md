@@ -114,6 +114,11 @@ Our initial planned features included:
 
 As the project developed, we changed some of these ideas to focus more on natural conversation, gesture recognition, and Sunny's personality.
 
+<p align="center">
+  <img src="final_project/initial%20idea%20sketch.jpg" width="600">
+  <br>
+  <em>Figure 1. Concept sketch of Sunny.</em>
+</p>
 
 ### 2.2 Project Timeline
 
