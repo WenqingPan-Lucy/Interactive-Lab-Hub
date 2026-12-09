@@ -1,25 +1,120 @@
 # Final Project
 
-Using the tools and techniques you learned in this class, design, prototype and test an interactive device.
+# 🌻 Sunny — An Interactive AI Sunflower Companion
 
-## Schedule
 
-**November 9** — Develop your final project concept in class. This is a great time to talk to Albert and Zekun about your ideas. **Everyone** must submit a concept by the evening of November 9\. (If you have a team, fine, but everyone should do their take on the concept. Everyone has to submit something. Turn it in at the end of class.)
+**Physical Computing Final Project | Fall 2026**
 
-**November 11** — Theme groups (suggested by AI from submitted concepts) will be announced in class. Teams form in class on this day. If you have a team, you can work with your team. If you do not have a team, you can pitch your idea to other people who are also looking for team members. You may team with anyone you want, but every individual must develop a concept — having several strong ideas to choose from increases the likelihood of something novel in the final.
 
-**November 16** — Working session  
-**November 18** —Working session
+**Team Members:** Mandy Mao and Wenqing Pan
 
-**Week of December 1** — Functional check-off. Teams sign up for appointments with the teaching team to demonstrate that the core technical functionality of their project is working.
 
-**December 7** — Final presentations in class. Plan to arrive early to set up — class time should be for everyone to try out each other's projects.
+**Technologies:** Raspberry Pi 5, Python, OpenCV, MediaPipe, Vosk, OpenAI API, Servo Motors
 
-**December 14** — Write-up and documentation due.
 
-## Objective
+---
 
-The goal of this final project is for you to have a functioning and well-designed interactive device of your own design.
+
+## 1. Project Overview & Motivation
+
+
+### 1.1 Introduction
+
+
+Sunny is an interactive AI-powered sunflower companion that combines computer vision, physical movement, voice recognition, and conversational AI.
+
+
+Unlike traditional voice assistants that mainly respond to commands, Sunny can notice when someone approaches, follow their movement, recognize hand gestures, and start conversations on its own.
+
+
+Sunny uses a sunflower-shaped design to create a friendly and expressive character. Just as a real sunflower turns toward sunlight, Sunny turns toward people.
+
+
+Our goal was to explore how physical movement and natural conversation can make interactions with AI feel more engaging, personal, and emotionally expressive.
+
+### 1.2 Motivation
+
+
+Most AI assistants exist on phones, computers, or smart speakers. They can answer questions, but they often lack physical expressions and awareness of their surroundings.
+
+
+We wanted to create an AI companion that feels more present in a user's environment.
+
+
+Instead of waiting for someone to press a button or type a question, Sunny can:
+
+
+- Notice when a person approaches.
+- Physically turn toward the person.
+- Greet people through voice and gestures.
+- Maintain a natural conversation.
+- React when the user becomes quiet.
+- Return to a resting position when no one is nearby.
+
+
+We believe small physical interactions can make technology feel warmer and more approachable.
+
+
+### 1.3 Target Users and User Experience
+
+
+Sunny is designed for students and people who spend long periods studying or working at their desks.
+
+
+We wanted Sunny to feel like a friendly desk companion rather than a traditional assistant.
+
+
+A typical interaction looks like this:
+
+
+1. A user approaches Sunny.
+2. Sunny detects the user's face and raises its head.
+3. Sunny turns toward the user and may start a friendly conversation.
+4. The user waves, and Sunny recognizes the gesture and responds.
+5. The user says "Hey" and asks Sunny a question.
+6. Sunny answers using its AI-generated voice.
+7. The user continues talking without repeating the wake word.
+8. If the user becomes quiet, Sunny may make a playful comment.
+9. The user says "Goodbye, Sunny" to end the conversation.
+10. When the user leaves, Sunny eventually lowers its head and rests.
+
+
+Our main design question was:
+
+
+**Can physical movement, gesture recognition, and conversational AI make a simple desk companion feel more alive and engaging?**
+
+
+---
+## 2. Planning & Initial Concept
+
+
+### 2.1 Original Concept
+
+
+Our initial concept was to create a sunflower-shaped interactive device powered by a Raspberry Pi.
+
+
+The original design included a camera, two servo motors, a microphone, and a speaker.
+
+
+We wanted Sunny to recognize people and physically respond to their presence.
+
+
+Our initial planned features included:
+
+
+- **Face Detection:** Recognize when someone appears in front of Sunny.
+- **Face Tracking:** Rotate the sunflower head left and right to follow the user.
+- **Resting and Waking:** Lower its head when no one is present and raise it when someone approaches.
+- **Voice Interaction:** Listen to spoken questions and provide AI-generated responses.
+- **LED Feedback:** Use lights to indicate states such as listening, thinking, or resting.
+- **Additional Interaction Ideas:** Explore touch input, weather information, and expressive movements if time allowed.
+
+
+As the project developed, we changed some of these ideas to focus more on natural conversation, gesture recognition, and Sunny's personality.
+
+
 
 ## Description
 
