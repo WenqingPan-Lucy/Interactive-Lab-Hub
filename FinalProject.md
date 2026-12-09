@@ -253,6 +253,531 @@ These materials show how we explored the physical design, component positions, a
 
 ---
 
+## 4. First Prototype & Technical Exploration
+
+
+### 4.1 First Hardware Prototype
+
+
+Our first prototype focused on the core hardware interaction.
+
+
+We connected the Raspberry Pi, webcam, and two servo motors. We used OpenCV to detect faces through the camera and controlled the motors using the SparkFun Servo pHAT.
+
+
+The initial prototype could:
+
+
+- Detect a face through the webcam.
+- Identify the approximate horizontal position of the face.
+- Rotate the sunflower head toward the detected face.
+- Raise or lower the head depending on whether a face was present.
+
+
+This prototype helped us confirm that camera input could control physical movement in real time.
+
+
+**[Insert photo of the first Raspberry Pi, camera, and servo prototype here]**
+
+
+**[Insert early face-tracking demonstration video here]**
+
+
+### 4.2 First Voice Interaction Prototype
+
+
+After completing the basic movement system, we started developing Sunny's voice interaction.
+
+
+We experimented with local speech recognition and basic text-to-speech.
+
+
+Our initial approach could recognize simple spoken input and generate responses, but several problems affected the experience.
+
+
+**Problems We Identified**
+
+
+1. **Speech Recognition Accuracy:** The local recognition system sometimes struggled with longer questions or natural sentences.
+2. **Mechanical Voice:** Early text-to-speech output sounded robotic and did not match Sunny's friendly personality.
+3. **Limited Conversation:** Users had to repeat the wake word to ask follow-up questions.
+4. **Slow Interaction:** Recording, processing, and audio playback created noticeable delays.
+5. **Disconnected Behaviors:** Face tracking and voice interaction worked independently, but they did not yet feel like one coordinated character.
+
+
+These problems helped us identify which aspects of Sunny needed further development.
+
+
+### 4.3 Functional Check-Off
+
+
+Our central technical challenge was connecting user input to a meaningful physical or spoken response.
+
+
+The core interaction loop was:
+
+
+**User Presence → Camera Detection → Software Processing → Servo Movement**
+
+
+We also developed a voice interaction loop:
+
+
+**User Speech → Speech Recognition → AI Response → Audio Playback**
+
+
+These two loops became the foundation of Sunny's final integrated system.
+
+
+**[Insert functional check-off date, evidence, and outcome here]**
+
+
+---
+---
+
+
+## 5. Design Iterations
+
+
+During development, we revised Sunny's recognition, voice, interaction flow, personality, and physical design.
+
+
+Our goal was not only to add more features, but also to improve the overall interaction experience.
+
+
+### Iteration 1 — Improving Speech Recognition
+
+
+**Initial Design**
+
+
+We experimented with Vosk for local speech recognition.
+
+
+**Problem**
+
+
+Vosk was useful for simple commands, but recognizing longer and more conversational questions was less reliable in our setup.
+
+
+**Improvement**
+
+
+We kept Vosk for detecting the short wake word "Hey" and introduced OpenAI speech-to-text to transcribe full user questions.
+
+
+**Reasoning**
+
+
+This hybrid approach allowed us to keep a lightweight local wake-word mechanism while improving the accuracy of natural-language questions.
+
+
+**Result**
+
+
+Sunny became better at understanding more varied user questions during development.
+
+
+### Iteration 2 — Creating a More Expressive Voice
+
+
+**Initial Design**
+
+
+Sunny used basic text-to-speech that sounded mechanical.
+
+
+**Problem**
+
+
+The voice did not match the friendly personality we wanted Sunny to express.
+
+
+**Improvement**
+
+
+We integrated OpenAI text-to-speech and adjusted the voice instructions to create a brighter, warmer, and more conversational speaking style.
+
+
+We also kept eSpeak as a fallback.
+
+
+**Reasoning**
+
+
+Voice is an important part of Sunny's personality. A more expressive voice could make the interaction feel less mechanical.
+
+
+### Iteration 3 — Making Conversations More Natural
+
+
+**Initial Design**
+
+
+The user needed to use a wake word for each question.
+
+
+**Problem**
+
+
+Repeatedly saying "Hey" interrupted the flow of a conversation.
+
+
+**Improvement**
+
+
+We introduced continuous conversation behavior.
+
+
+After the first wake word, Sunny could listen for additional questions without requiring the user to repeat "Hey."
+
+
+We also added short-term conversation history so Sunny could respond with some awareness of previous messages.
+
+
+**Reasoning**
+
+
+Natural conversations involve multiple turns and shared context. We wanted Sunny to feel like a companion rather than a command-response device.
+
+
+### Iteration 4 — Adding Gesture Interaction
+
+
+**Initial Design**
+
+
+Sunny mainly responded to faces and spoken input.
+
+
+**Problem**
+
+
+The interaction depended heavily on speaking, and Sunny had limited ways to recognize nonverbal communication.
+
+
+**Improvement**
+
+
+We integrated MediaPipe gesture recognition to detect an open palm or waving gesture.
+
+
+Sunny could respond to the gesture with a spoken greeting.
+
+
+**Challenge**
+
+
+When a user waved in front of the camera, their hand sometimes blocked their face. This affected face detection and could interfere with gesture recognition.
+
+
+**Solution**
+
+
+We improved gesture handling so hand recognition could work more reliably when the face was briefly obscured.
+
+
+We also adjusted gesture timing and cooldown behavior to reduce repeated or unwanted greetings.
+
+
+**Relevant Code:** `gesturetest.py`, `sunny_social_wavefix.py`
+
+
+### Iteration 5 — Developing Sunny's Personality
+
+
+**Initial Design**
+
+
+Sunny mainly waited for user commands.
+
+
+**Problem**
+
+
+Even with face tracking and speech recognition, Sunny sometimes felt passive.
+
+
+**Improvement**
+
+
+We added several social behaviors:
+
+
+- Spontaneous comments when Sunny detects someone nearby.
+- A cheerful sunflower personality.
+- Context-aware conversational responses.
+- Playful reactions when the user becomes quiet.
+- Short-term conversation memory.
+- A goodbye command that clearly ends the conversation.
+
+
+**Reasoning**
+
+
+We wanted Sunny to have a stronger sense of personality and create a more engaging experience.
+
+
+However, we also had to consider timing. Sunny should not interrupt users while they are speaking or repeatedly react to the same gesture.
+
+
+### Iteration 6 — Final System Integration
+
+
+**Problem**
+
+
+Individual features could work correctly during isolated tests but behave differently when running simultaneously.
+
+
+For example, gesture recognition, voice recording, and speech playback could compete for attention.
+
+
+**Improvement**
+
+
+We refined the coordination among the different components and added clearer interaction states.
+
+
+We also adjusted microphone sensitivity, conversation timing, gesture cooldowns, and goodbye handling.
+
+
+**Result**
+
+
+The final system combined computer vision, movement, voice interaction, gesture recognition, and personality into one interactive device.
+
+
+### Summary of Design Changes
+
+
+| Area | Initial Version | Final Version |
+|---|---|---|
+| Speech Recognition | Mainly local recognition | Vosk wake word + OpenAI transcription |
+| Voice | Basic mechanical speech | More expressive AI-generated voice |
+| Conversation | Separate question-and-answer interactions | Continuous conversation with short-term memory |
+| Gestures | No integrated hand greeting | Open-palm / wave recognition |
+| Personality | Mostly reactive | Proactive comments and playful responses |
+| Silence | No special behavior | Context-aware silence reactions |
+| Conversation Ending | Less explicit session control | Dedicated goodbye behavior |
+| Physical Design | Exposed hardware prototype | Sunflower-shaped interactive companion |
+
+
+**[Insert before-and-after prototype photos here]**
+
+
+**[Insert development screenshots or relevant GitHub commit links here]**
+
+---
+
+
+## 6. Final System & Implementation
+
+
+### 6.1 Final System Overview
+
+
+Sunny integrates computer vision, natural-language processing, gesture recognition, and physical actuation.
+
+
+The Raspberry Pi acts as the central controller.
+
+
+The camera and microphone provide environmental inputs. The software processes these inputs and decides how Sunny should respond.
+
+
+The response may involve moving the sunflower head, speaking, or both.
+
+
+### 6.2 System Architecture
+
+
+```text
+                      USER
+                        |
+            +-----------+-----------+
+            |                       |
+          CAMERA                MICROPHONE
+            |                       |
+     +------+-------+         +-----+------+
+     |              |         |            |
+   OpenCV        MediaPipe    Vosk     Voice Recording
+     |              |         |            |
+Face Detection   Gesture    Wake Word    OpenAI STT
+     |           Recognition    |            |
+     |              |           +------+-----+
+     |              |                  |
+     |              |             AI Conversation
+     |              |                  |
+     |              |             Conversation Memory
+     |              |                  |
+     |              |              OpenAI TTS
+     |              |                  |
+     +-------+------+------------------+
+             |
+      SUNNY CONTROLLER
+             |
+     +-------+--------+
+     |                |
+  SERVO MOTORS      SPEAKER
+     |                |
+ Physical Movement   Voice Response
+     |                |
+     +-------+--------+
+             |
+      USER INTERACTION
+```
+
+
+### 6.3 Hardware Implementation
+
+
+**Raspberry Pi 5**
+
+
+The Raspberry Pi runs Sunny's Python application and coordinates the camera, microphone, speaker, and servo controller.
+
+
+**Webcam**
+
+
+The webcam provides video frames for face and gesture recognition.
+
+
+**Servo Motors**
+
+
+Two servo motors control Sunny's head movement:
+
+
+- **Channel 0 — Pan:** Rotates the sunflower head horizontally.
+- **Channel 1 — Tilt:** Raises or lowers the sunflower head.
+
+
+**Servo Controller**
+
+
+We used the SparkFun Pi Servo pHAT v2 to control the servo motors through I²C.
+
+
+**Microphone**
+
+
+The microphone captures the initial wake word and subsequent spoken questions.
+
+
+**Speaker**
+
+
+The USB speaker plays Sunny's greetings and AI-generated responses.
+
+
+**[Insert final hardware wiring diagram here]**
+
+
+**[Insert photo of internal components and servo mounting here]**
+
+
+**[Insert final device photo here]**
+
+
+### 6.4 Software Implementation
+
+
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| OpenCV | Face detection and tracking |
+| MediaPipe | Hand gesture recognition |
+| Vosk | Local wake-word recognition |
+| OpenAI Speech-to-Text | Transcription of spoken questions |
+| OpenAI Chat Model | Generates conversational responses |
+| OpenAI Text-to-Speech | Generates Sunny's spoken voice |
+| eSpeak | Fallback speech synthesis |
+| SparkFun Servo Library | Controls pan and tilt servo motors |
+| Raspberry Pi OS | Operating environment |
+
+
+### 6.5 Final Interactive Features
+
+
+**1. Face Detection and Tracking**
+
+
+Sunny detects a user's face through the webcam and rotates horizontally to follow the user's movement.
+
+
+**2. Resting and Waking**
+
+
+Sunny raises its head when a person appears and lowers its head after the person leaves.
+
+
+**3. Wake-Word Detection**
+
+
+Users can say "Hey" to begin a voice interaction.
+
+
+**4. Natural AI Conversation**
+
+
+Sunny records the user's speech, transcribes it, generates a conversational response, and plays the response aloud.
+
+
+**5. Continuous Conversation**
+
+
+Users can ask follow-up questions without repeating the wake word during an active conversation.
+
+
+**6. Conversation Memory**
+
+
+Sunny keeps a limited amount of recent conversation history to support contextual responses.
+
+
+**7. Gesture Recognition**
+
+
+Sunny can recognize an open palm or wave and respond with a greeting.
+
+
+**8. Spontaneous Interaction**
+
+
+In demo mode, Sunny can initiate a short conversation when someone is nearby.
+
+
+**9. Silence Reaction**
+
+
+Sunny can make a playful comment when the user remains silent during an active conversation.
+
+
+**10. Goodbye Detection**
+
+
+When the user says "Goodbye, Sunny," the conversation closes and Sunny waits for a new wake word.
+
+
+### 6.6 Features Not Included in the Final Version
+
+
+Our original concept included additional possibilities such as LED status indicators, a touch sensor, and weather information.
+
+
+We decided not to include these features in the final implementation.
+
+
+Instead, we focused on improving the reliability and naturalness of the core interaction.
+
+
+This decision helped us prioritize features that directly contributed to Sunny's personality and user experience.
+
+
+---
+
 
 
 
