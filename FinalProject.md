@@ -115,6 +115,61 @@ Our initial planned features included:
 As the project developed, we changed some of these ideas to focus more on natural conversation, gesture recognition, and Sunny's personality.
 
 
+### 2.2 Project Timeline
+
+
+| Date | Planned Tasks |
+|---|---|
+| November 9 | Develop and submit the original project concept, motivation, materials, and fallback plan. |
+| November 11–16 | Set up Raspberry Pi, camera, and servo motors. Develop initial face detection and tracking. |
+| November 17–22 | Implement microphone input, speech recognition, AI responses, and voice output. |
+| November 23–30 | Integrate hardware and software. Develop the physical sunflower structure. |
+| Week of December 1 | Complete functional check-off and demonstrate the core technical interaction. |
+| December 2–6 | Test interactions, improve recognition accuracy, resolve integration problems, and prepare the final system. |
+| December 7 | Present and demonstrate Sunny in class. |
+| December 8–14 | Finish documentation, user testing evidence, technical archive, and reflection. |
+
+
+### 2.3 Materials and Components
+
+
+| Component | Purpose |
+|---|---|
+| Raspberry Pi 5 | Main computing device that runs Sunny's software. |
+| USB Webcam | Captures images for face detection, tracking, and gesture recognition. |
+| Microphone | Records wake words and user questions. |
+| USB Speaker | Plays Sunny's AI-generated voice. |
+| Two Servo Motors | Control horizontal rotation and vertical head movement. |
+| SparkFun Pi Servo pHAT v2 | Controls the servo motors through the Raspberry Pi. |
+| Sunflower Structure | Gives Sunny its physical appearance and personality. |
+| Wires and Power Supply | Connect and power the electronic components. |
+
+
+### 2.4 Fallback Plan
+
+
+We understood that combining physical hardware with AI could create technical challenges.
+
+
+We developed several fallback options:
+
+
+| Potential Problem | Fallback Plan |
+|---|---|
+| Face tracking is unreliable | Use simpler left, center, and right movement positions. |
+| Servo movement is unstable | Reduce the number of movements and focus on basic rotation. |
+| Speech recognition does not work consistently | Use a limited set of predefined voice commands. |
+| AI conversation has too much latency | Use shorter responses or predefined conversational interactions. |
+| Physical construction takes longer than expected | Use a simplified temporary structure while preserving the working interaction. |
+| Additional features cannot be completed | Prioritize face tracking and voice interaction over optional features. |
+
+
+Our main priority was to complete a functioning system before adding more advanced interactions.
+
+
+---
+
+
 
 ## Description
 
