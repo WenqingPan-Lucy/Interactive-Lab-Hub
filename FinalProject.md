@@ -231,14 +231,21 @@ The following sketches and notes document our original design exploration before
 
 **Hardware and Component Layout**
 
-
-[Insert original component-placement sketch here]
+<p align="center">
+  <img src="final_project/Hardware%20sketch.jpg" width="600">
+  <br>
+  <em>Figure 2. Hardware and component layout of Sunny.</em>
+</p>
 
 
 **Mechanical Movement Design**
 
 
-[Insert original servo movement or sunflower structure sketch here]
+<p align="center">
+  <img src="final_project/servo%20movement%20sketch.jpg" width="600">
+  <br>
+  <em>Figure 3. Servo movement sketch illustrating Sunny's pan and tilt mechanisms.</em>
+</p>
 
 
 These materials show how we explored the physical design, component positions, and possible user interactions.
