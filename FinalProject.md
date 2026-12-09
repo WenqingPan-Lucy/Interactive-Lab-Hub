@@ -177,6 +177,76 @@ Our main priority was to complete a functioning system before adding more advanc
 
 ---
 
+## 3. Initial Design Exploration
+
+
+### 3.1 Early Design Ideas
+
+
+We explored how a sunflower could communicate attention and personality through simple physical movements.
+
+
+The sunflower head was designed to rotate horizontally to follow people. A second servo would control the vertical movement of the flower, allowing Sunny to appear awake or asleep.
+
+
+We also considered how users would recognize Sunny's current state without relying on a screen.
+
+
+The design focused on three main ideas:
+
+
+**Physical Awareness**
+
+
+Sunny should recognize when someone is nearby and physically react to their presence.
+
+
+**Natural Interaction**
+
+
+Users should be able to interact through everyday actions such as speaking and waving.
+
+
+**Expressive Personality**
+
+
+Sunny should feel like a friendly character rather than a collection of electronic components.
+
+
+### 3.2 Original Sketches
+
+
+The following sketches and notes document our original design exploration before implementation.
+
+
+**Initial Concept Sketch**
+
+
+<p align="center">
+  <img src="final_project/initial%20idea%20sketch.jpg" width="600">
+  <br>
+  <em>Figure 1. Concept sketch of Sunny.</em>
+</p>
+
+
+**Hardware and Component Layout**
+
+
+[Insert original component-placement sketch here]
+
+
+**Mechanical Movement Design**
+
+
+[Insert original servo movement or sunflower structure sketch here]
+
+
+These materials show how we explored the physical design, component positions, and possible user interactions.
+
+
+---
+
+
 
 
 ## Description
