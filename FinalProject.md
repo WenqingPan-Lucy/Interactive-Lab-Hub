@@ -891,7 +891,15 @@ We invited participants to interact with Sunny without explaining all of its fun
 
 ### 8.2 User Testing Photos
 
-[Insert photos of participants interacting with Sunny here]
+### 8.2 User Testing Photos
+
+<p align="center">
+  <img src="final_project/p1.jpg" width="30%">
+  <img src="final_project/p2.jpg" width="30%">
+  <img src="final_project/p3.jpg" width="30%">
+  <br>
+  <em>Three participants interacting with Sunny during user testing.</em>
+</p>
 
 ### 8.3 Observations and User Feedback
 
@@ -903,7 +911,19 @@ We invited participants to interact with Sunny without explaining all of its fun
 | Personality and spontaneous behaviors | Spontaneous comments and reactions to silence are designed to make Sunny feel more expressive and less like a conventional voice assistant. |
 | Overall experience | The combination of physical movement, conversation, and personality supports the experience of interacting with a companion rather than simply operating a device. |
 
-[Add specific reactions or feedback from the three participants to support these observations.]
+**Paraphrased Participant Feedback**
+
+> I like how Sunny follows me when I move around. It makes the sunflower feel alive rather than just being a decoration.
+>
+> — Participant 1
+
+> The waving interaction is really cute and intuitive. However, sometimes Sunny has difficulty hearing me when there is background noise.
+>
+> — Participant 2
+
+> I think Sunny has an interesting personality. I especially like how it starts talking on its own and asks me why I stopped talking. It feels more like a little companion.
+>
+> — Participant 3
 
 ### 8.4 Design Improvements and Reflection
 
