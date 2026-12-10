@@ -789,8 +789,85 @@ This decision helped us prioritize features that directly contributed to Sunny's
 
 ---
 
+## 7. Functional Testing & Verification
 
 
+We tested the individual components before integrating them into the final Sunny program.
+
+
+### 7.1 Hardware Testing
+
+
+| Component | Testing Objective | Development Outcome |
+|---|---|---|
+| Webcam | Detect and track a user's face | Face tracking was implemented. |
+| Pan Servo | Move the head horizontally | Pan movement was implemented. |
+| Tilt Servo | Support resting and waking behavior | Tilt movement was implemented. |
+| Microphone | Capture spoken input | Recording was integrated into the voice system. |
+| Speaker | Play generated responses | Audio playback was integrated. |
+| Gesture Recognition | Detect an open palm or wave | Gesture recognition was implemented and refined. |
+
+
+### 7.2 Software Testing
+
+
+We tested wake-word recognition, speech transcription, text-to-speech, conversation management, and interaction timing.
+
+
+We also implemented logic-only tests for goodbye detection and conversation state handling.
+
+
+The development self-test reported:
+
+
+- 8 positive goodbye phrase tests passed.
+- 7 negative goodbye phrase tests passed.
+- Conversation termination worked as expected in the logic test.
+- The silence reaction was not triggered after the simulated goodbye.
+
+
+These checks verified specific software behaviors. They did not replace real-world hardware testing or testing with human participants.
+
+
+### 7.3 Functional Interaction Loop
+
+
+The final system demonstrates two connected technical loops:
+
+
+**Physical Interaction**
+
+
+```text
+Camera Input
+   ↓
+Face Detection
+   ↓
+Position Calculation
+   ↓
+Servo Control
+   ↓
+Sunflower Head Movement
+```
+
+
+**Conversational Interaction**
+
+
+```text
+Microphone Input
+   ↓
+Speech Recognition
+   ↓
+AI Response Generation
+   ↓
+Text-to-Speech
+   ↓
+Speaker Output
+```
+
+
+[Watch Sunny's Functional Check-off Video](https://drive.google.com/file/d/1uSN-nadb_1E_X4hMEHWbaO0G_Z36IzQR/view?usp=sharing)
 
 ## Description
 
