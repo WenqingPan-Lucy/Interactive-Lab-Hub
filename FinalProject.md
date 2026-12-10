@@ -1296,7 +1296,17 @@ Sunny demonstrates how a familiar physical object can become a more expressive a
 
 
 ---
+## 12. Team Contributions
 
+Sunny was developed collaboratively, with each team member focusing on different aspects of the system.
+
+| Team Member | Contributions |
+|---|---|
+| Wenqing Pan | Raspberry Pi hardware, webcam integration, face tracking, servo movement, 3D modeling, and physical assembly. |
+| Mandy Mao | Speech recognition, AI conversation, text-to-speech, gesture recognition, and personality design. |
+| Both Members | Project planning, interaction design, system integration, user testing, iterative improvements, final presentation, and documentation. |
+
+---
 
 ## Description
 
