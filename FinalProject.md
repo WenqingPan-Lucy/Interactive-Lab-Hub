@@ -944,6 +944,200 @@ We also recognized that environmental conditions, particularly background noise,
 
 ---
 
+
+## 9. Code Archive & Reproduction Guide
+
+
+Our goal is to document Sunny in enough detail that another person could recreate the project using the same hardware and software.
+
+
+### 9.1 GitHub Repository
+
+
+**GitHub:** [Interactive-Lab-Hub](https://github.com/manrongm/Interactive-Lab-Hub)
+
+
+**Project Directory:** `final_project/`
+
+
+**Branch:** `Fall2026`
+
+
+The GitHub repository contains the Python source code used to develop and run Sunny.
+
+
+### 9.2 Main Project Files
+
+
+| File | Description |
+|---|---|
+| `sunny_final.py` | Final application entry point, interaction logic, goodbye behavior, and testing utilities. |
+| `sunny_social_wavefix.py` | Improved integration of gesture recognition and social interactions. |
+| `sunny_social_fixed.py` | Conversation control, timing, voice activity detection, and memory handling. |
+| `sunny_stt.py` | Speech-to-text processing. |
+| `sunny_tts.py` | AI-generated voice output and fallback speech. |
+| `sunny_wave.py` | Wake-word and foundational interaction functionality. |
+| `sunny_full.py` | Earlier integrated implementation of Sunny's core features. |
+| `gesturetest.py` | Testing hand gesture recognition with MediaPipe. |
+| `ai_service.py` | AI-related helper functions used in the project. |
+
+
+Additional experimental scripts document earlier approaches and development iterations.
+
+
+### 9.3 Hardware Assembly
+
+
+To recreate Sunny:
+
+
+1. Prepare a Raspberry Pi 5 and compatible power supply.
+2. Connect the SparkFun Pi Servo pHAT to the Raspberry Pi.
+3. Connect the horizontal pan servo to channel 0.
+4. Connect the vertical tilt servo to channel 1.
+5. Attach the webcam to a USB port.
+6. Connect the microphone and USB speaker.
+7. Mount the servo motors and camera in the sunflower structure.
+8. Check servo movement limits before running the software.
+
+
+**[Insert detailed wiring diagram here]**
+
+
+**[Insert physical assembly photos here]**
+
+
+**[Insert 3D printing files, CAD files, or structure dimensions here, if available]**
+
+
+The exact power supply and motor wiring should be documented based on the completed hardware.
+
+
+### 9.4 Software Setup
+
+
+The project was developed on a Raspberry Pi 5 using Python.
+
+
+**Step 1 — Clone the Repository**
+
+
+```bash
+git clone https://github.com/manrongm/Interactive-Lab-Hub.git
+cd Interactive-Lab-Hub
+git checkout Fall2026
+cd final_project
+```
+
+
+**Step 2 — Create a Python Virtual Environment**
+
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+
+**Step 3 — Install Python Dependencies**
+
+
+```bash
+python -m pip install openai python-dotenv vosk opencv-python mediapipe
+```
+
+
+Install the compatible SparkFun Pi Servo pHAT Python driver separately.
+
+
+The Raspberry Pi also needs the audio utilities used by the project, including `arecord`, `pw-play`, and fallback speech synthesis.
+
+
+**Step 4 — Prepare the AI Models**
+
+
+Download the Vosk small English model and extract it into the project directory:
+
+
+```text
+final_project/
+   vosk-model-small-en-us-0.15/
+```
+
+
+Download the MediaPipe gesture recognizer model and save it as:
+
+
+```text
+final_project/
+   gesture_recognizer.task
+```
+
+
+These large model files are not required to be committed to GitHub. They can be downloaded separately.
+
+
+**Step 5 — Configure the OpenAI API Key**
+
+
+Create a `.env` file in the project directory:
+
+
+```dotenv
+OPENAI_API_KEY=your_api_key_here
+```
+
+
+Do not upload the actual `.env` file or API key to GitHub.
+
+
+**Step 6 — Confirm Audio Devices**
+
+
+Check available recording and playback devices:
+
+
+```bash
+arecord -l
+aplay -l
+```
+
+
+Update the microphone device configuration in the appropriate Python module if the device number differs.
+
+
+**Step 7 — Run the Logic Tests**
+
+
+```bash
+python sunny_final.py --selftest
+```
+
+
+**Step 8 — Run Sunny**
+
+
+```bash
+SUNNY_SILENCE_SECONDS=5 SUNNY_VOICE_THRESHOLD=300 python -u sunny_final.py --demo
+```
+
+
+This starts the integrated demo version of Sunny.
+
+
+### 9.5 Important Configuration Notes
+
+
+- The microphone card number may change depending on connected USB devices.
+- Face detection depends on camera positioning and lighting conditions.
+- Servo angles and movement limits depend on the physical structure.
+- OpenAI-powered features require an internet connection and a valid API key.
+- The Vosk and MediaPipe model files must be available in the expected locations.
+- The servo controller should use an appropriate power arrangement for the connected motors.
+
+
+
+
 ## Description
 
 Your project is to design and build an interactive device to suit a specific application of your choosing, and ***test the interaction with people*****.**
