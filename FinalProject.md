@@ -947,70 +947,71 @@ We also recognized that environmental conditions, particularly background noise,
 
 ## 9. Code Archive & Reproduction Guide
 
-
-Our goal is to document Sunny in enough detail that another person could recreate the project using the same hardware and software.
-
+This section provides the source code, 3D printing files, and assembly instructions needed to reproduce Sunny.
 
 ### 9.1 GitHub Repository
 
+**GitHub:** [WenqingPan-Lucy / Interactive-Lab-Hub](https://github.com/WenqingPan-Lucy/Interactive-Lab-Hub/tree/WenqingPan_Lab)
 
-**GitHub:** [Interactive-Lab-Hub](https://github.com/manrongm/Interactive-Lab-Hub)
+**Project Directory:** [final_project/](https://github.com/WenqingPan-Lucy/Interactive-Lab-Hub/tree/WenqingPan_Lab/final_project)
 
+**Branch:** `WenqingPan_Lab`
 
-**Project Directory:** `final_project/`
+**Project Documentation:** [FinalProject.md](https://github.com/WenqingPan-Lucy/Interactive-Lab-Hub/blob/WenqingPan_Lab/FinalProject.md)
 
+All source code, fabrication files, and supporting documentation are archived in the GitHub repository.
 
-**Branch:** `Fall2026`
+### 9.2 Source Code Archive
 
-
-The GitHub repository contains the Python source code used to develop and run Sunny.
-
-
-### 9.2 Main Project Files
-
+**Final Implementation**
 
 | File | Description |
 |---|---|
-| `sunny_final.py` | Final application entry point, interaction logic, goodbye behavior, and testing utilities. |
-| `sunny_social_wavefix.py` | Improved integration of gesture recognition and social interactions. |
-| `sunny_social_fixed.py` | Conversation control, timing, voice activity detection, and memory handling. |
-| `sunny_stt.py` | Speech-to-text processing. |
-| `sunny_tts.py` | AI-generated voice output and fallback speech. |
-| `sunny_wave.py` | Wake-word and foundational interaction functionality. |
-| `sunny_full.py` | Earlier integrated implementation of Sunny's core features. |
-| `gesturetest.py` | Testing hand gesture recognition with MediaPipe. |
-| `ai_service.py` | AI-related helper functions used in the project. |
+| [sunny_final.py](final_project/sunny_final.py) | Final application entry point and integrated interaction logic. |
+| [ai_service.py](final_project/ai_service.py) | AI-related helper functions. |
 
+**Development and Iteration Files**
 
-Additional experimental scripts document earlier approaches and development iterations.
+| File | Description |
+|---|---|
+| [sunny_social_wavefix.py](final_project/sunny_social_wavefix.py) | Integration of gesture recognition and social interactions. |
+| [sunny_social_fixed.py](final_project/sunny_social_fixed.py) | Conversation control, timing, voice activity detection, and memory handling. |
+| [sunny_stt.py](final_project/sunny_stt.py) | Speech-to-text processing. |
+| [sunny_tts.py](final_project/sunny_tts.py) | AI-generated voice output and fallback speech. |
+| [sunny_wave.py](final_project/sunny_wave.py) | Wake-word and foundational interaction functionality. |
+| [sunny_full.py](final_project/sunny_full.py) | Earlier integrated implementation of Sunny's core features. |
 
+**Hardware and Interaction Testing Files**
 
-### 9.3 Hardware Assembly
+| File | Description |
+|---|---|
+| [gesturetest.py](final_project/gesturetest.py) | Hand gesture recognition testing with MediaPipe. |
+| [tracking.py](final_project/tracking.py) | Face-tracking development and testing. |
+| [tilttest.py](final_project/tilttest.py) | Servo tilt movement testing. |
 
+These files document both the final implementation and the technical development process.
 
-To recreate Sunny:
+### 9.3 3D Models and Fabrication
 
+Sunny's physical structure was designed using Fusion 360, and the models were prepared for 3D printing using Bambu Studio.
 
-1. Prepare a Raspberry Pi 5 and compatible power supply.
-2. Connect the SparkFun Pi Servo pHAT to the Raspberry Pi.
-3. Connect the horizontal pan servo to channel 0.
-4. Connect the vertical tilt servo to channel 1.
-5. Attach the webcam to a USB port.
-6. Connect the microphone and USB speaker.
-7. Mount the servo motors and camera in the sunflower structure.
-8. Check servo movement limits before running the software.
+The physical structure consists of three main 3D-printed components: the flowerpot base, the flowerpot top, and the internal servo support.
 
+<p align="center">
+  <img src="final_project/3D.png" width="600">
+  <br>
+  <em>3D models of Sunny's physical components.</em>
+</p>
 
-**[Insert detailed wiring diagram here]**
+**3D Printing Files**
 
+| Component | Description | File |
+|---|---|---|
+| Flowerpot Base | Bottom structure of the flowerpot. | [vase base2.3mf](final_project/vase%20base2.3mf) |
+| Flowerpot Top | Top cover of the flowerpot. | [vase top1.3mf](final_project/vase%20top1.3mf) |
+| Internal Servo Support | Internal structure for mounting and supporting the servo motors. | [support2.gcode.3mf](final_project/support2.gcode.3mf) |
 
-**[Insert physical assembly photos here]**
-
-
-**[Insert 3D printing files, CAD files, or structure dimensions here, if available]**
-
-
-The exact power supply and motor wiring should be documented based on the completed hardware.
+These files can be used to reproduce Sunny's custom physical structure. Review the printer compatibility and printing settings before fabrication.
 
 
 ### 9.4 Software Setup
