@@ -869,6 +869,61 @@ Speaker Output
 
 [Watch Sunny's Functional Check-off Video](https://drive.google.com/file/d/1uSN-nadb_1E_X4hMEHWbaO0G_Z36IzQR/view?usp=sharing)
 
+## 8. User Testing with Real Participants
+
+### 8.1 Testing Objective and Plan
+
+The goal of our user testing was to evaluate whether Sunny's interactions were intuitive, engaging, and natural.
+
+We invited participants to interact with Sunny without explaining all of its functions in advance. We focused on the following interactions:
+
+- Approaching Sunny and observing its waking and face-tracking behaviors.
+- Waving at Sunny to trigger a greeting.
+- Initiating a voice conversation and asking follow-up questions.
+- Observing Sunny's spontaneous comments and reactions to silence.
+- Exploring Sunny's personality and overall interaction experience.
+
+**Testing Date:** December 1–6, 2026
+
+**Testing Location:** Tata Innovation Center and a residential setting
+
+**Participants:** 3 participants
+
+### 8.2 User Testing Photos
+
+[Insert photos of participants interacting with Sunny here]
+
+### 8.3 Observations and User Feedback
+
+| Interaction | Observations and Evaluation |
+|---|---|
+| Face tracking and movement | Sunny's ability to follow a person's face provides immediate physical feedback. |
+| Gesture recognition | Waving provides an additional way to initiate interaction without relying entirely on voice commands. |
+| Voice interaction | Continuous conversation allows users to ask follow-up questions without repeatedly using the wake word. Background noise remains a challenge for speech recognition. |
+| Personality and spontaneous behaviors | Spontaneous comments and reactions to silence are designed to make Sunny feel more expressive and less like a conventional voice assistant. |
+| Overall experience | The combination of physical movement, conversation, and personality supports the experience of interacting with a companion rather than simply operating a device. |
+
+[Add specific reactions or feedback from the three participants to support these observations.]
+
+### 8.4 Design Improvements and Reflection
+
+Throughout the development and testing process, we made several improvements to Sunny's interaction design.
+
+| Design Limitation | Design Improvement |
+|---|---|
+| Inconsistent speech recognition | Improved the audio input and speech recognition pipeline. |
+| Limited conversational continuity | Enabled follow-up conversations without requiring users to repeat the wake word. |
+| Limited ways to initiate interaction | Added wave recognition as an alternative to voice-based interaction. |
+| Passive behavior when users were not speaking | Introduced spontaneous comments and prompts during periods of silence. |
+
+**Reflection**
+
+Through the development and testing process, we learned that creating an engaging interactive companion requires more than implementing individual technical functions. The timing of responses, physical movements, and personality all contribute to the overall interaction experience.
+
+We also recognized that environmental conditions, particularly background noise, can affect the reliability of voice interaction. In future iterations, we would further improve speech recognition in noisy environments and refine the timing of Sunny's spontaneous behaviors to make interactions feel more natural.
+
+---
+
 ## Description
 
 Your project is to design and build an interactive device to suit a specific application of your choosing, and ***test the interaction with people*****.**
