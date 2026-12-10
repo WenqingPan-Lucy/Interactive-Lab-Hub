@@ -1136,7 +1136,27 @@ This starts the integrated demo version of Sunny.
 - The Vosk and MediaPipe model files must be available in the expected locations.
 - The servo controller should use an appropriate power arrangement for the connected motors.
 
+-------
 
+## 10. Final Product Demonstration
+
+The final version of Sunny integrates physical movement, face tracking, gesture recognition, AI-powered conversation, and expressive personality into an interactive sunflower companion.
+
+The demonstration showcases Sunny's core interactions, including:
+
+- Resting and waking behavior
+- Real-time face tracking
+- Wave recognition and greeting
+- Natural conversation with contextual memory
+- Proactive interaction and reactions to silence
+
+### Final Demo Video
+
+[Watch Sunny's Final Product Demonstration](https://drive.google.com/file/d/1uSN-nadb_1E_X4hMEHWbaO0G_Z36IzQR/view?usp=sharing)
+
+For detailed system implementation, hardware assembly, and user testing, please refer to Sections 6–9.
+
+---
 
 
 ## Description
