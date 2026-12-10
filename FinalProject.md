@@ -672,13 +672,24 @@ The microphone captures the initial wake word and subsequent spoken questions.
 The USB speaker plays Sunny's greetings and AI-generated responses.
 
 
-**[Insert final hardware wiring diagram here]**
+<p align="center">
+  <img src="final_project/final%20hardware%20wiring%20diagram.png" width="600">
+  <br>
+  <em>Final hardware wiring diagram of Sunny, illustrating the connections between the Raspberry Pi, servo controller, webcam, speaker, and two servo motors.</em>
+</p>
+
+<p align="center">
+  <img src="final_project/internal%20components.jpg" width="600">
+  <br>
+  <em>Internal hardware assembly of Sunny, showing the electronic components and custom 3D-printed servo mounting structure.</em>
+</p>
 
 
-**[Insert photo of internal components and servo mounting here]**
-
-
-**[Insert final device photo here]**
+<p align="center">
+  <img src="final_project/final%20device.jpg" width="600">
+  <br>
+  <em>Final assembled Sunny prototype — an interactive AI-powered sunflower companion.</em>
+</p>
 
 
 ### 6.4 Software Implementation
