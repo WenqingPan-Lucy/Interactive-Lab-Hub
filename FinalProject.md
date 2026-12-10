@@ -1157,6 +1157,145 @@ The demonstration showcases Sunny's core interactions, including:
 For detailed system implementation, hardware assembly, and user testing, please refer to Sections 6–9.
 
 ---
+## 11. Reflection & Future Work
+
+
+### 11.1 What We Learned
+
+
+**Hardware and Software Integration**
+
+
+One of the biggest challenges was integrating multiple features into a single system.
+
+
+Face tracking, gesture recognition, audio recording, AI responses, and servo movement all required different processing steps.
+
+
+A feature could work correctly by itself but behave differently when other features were running.
+
+
+We learned that building a complete interactive system requires careful coordination between hardware and software.
+
+
+**The Importance of Interaction Timing**
+
+
+We initially focused on making the different features work.
+
+
+Later, we realized that timing was just as important as technical correctness.
+
+
+If Sunny responded too slowly, repeated a greeting, or interrupted the user, the interaction could feel unnatural even when the code worked correctly.
+
+
+This led us to improve conversation flow, gesture timing, and response behavior.
+
+
+**Personality and User Experience**
+
+
+We also learned that an interactive device needs more than technical functions.
+
+
+Sunny's sunflower appearance, movements, speaking style, and spontaneous comments all contribute to its personality.
+
+
+We tried to make these elements work together so that Sunny felt like one consistent character.
+
+
+**The Value of Iteration**
+
+
+Our final system was different from our original concept.
+
+
+We removed some planned features and introduced new ones based on technical exploration and interaction goals.
+
+
+For example, we prioritized gesture recognition, conversation memory, and proactive behavior instead of adding LED indicators and weather information.
+
+
+This process taught us that improving the quality of existing interactions can be more valuable than adding more features.
+
+
+### 11.2 Current Limitations
+
+
+Although Sunny supports multiple forms of interaction, the final system still has some limitations.
+
+
+**1. Response Latency**
+
+
+AI speech transcription, response generation, and voice synthesis depend on network requests. This can create delays.
+
+
+**2. Microphone Sensitivity**
+
+
+Voice recognition can be affected by speaking distance, microphone volume, and background noise.
+
+
+**3. Gesture Recognition**
+
+
+Hand gestures may not always be recognized consistently, especially when the user's hand moves quickly or blocks the camera.
+
+
+**4. Camera and Lighting Conditions**
+
+
+Face tracking depends on camera visibility and lighting conditions.
+
+
+**5. Mechanical Movement**
+
+
+Servo motors have physical limitations. Their motion can sometimes appear less smooth than the movement of a real sunflower.
+
+
+**6. Conversation Memory**
+
+
+Sunny currently uses short-term conversation history rather than persistent long-term memory.
+
+
+### 11.3 Future Improvements
+
+
+If we had more time, we would focus on the following improvements:
+
+
+- **Faster Responses:** Reduce audio processing and AI response latency.
+- **Better Microphone Input:** Improve voice detection and reduce background noise.
+- **More Reliable Gesture Recognition:** Support different lighting conditions and a wider variety of gestures.
+- **Smoother Movement:** Improve servo transitions and physical stability.
+- **Visual Feedback:** Add LED indicators for listening, thinking, and sleeping states.
+- **Long-Term Memory:** Allow Sunny to remember previous interactions across sessions.
+- **More User Testing:** Evaluate how different people interact with Sunny and refine the experience based on their feedback.
+
+
+### 11.4 Final Reflection
+
+
+Sunny began as an idea for a sunflower that could detect and follow people.
+
+
+As we developed the project, it became a more interactive AI companion with movement, voice, gestures, and personality.
+
+
+The most important lesson was that technical functionality and interaction design need to develop together.
+
+
+We learned how to connect sensors, physical outputs, and AI services, but we also learned how small details such as timing, voice, and movement influence the user's experience.
+
+
+Sunny demonstrates how a familiar physical object can become a more expressive and engaging interface for interacting with AI.
+
+
+---
 
 
 ## Description
