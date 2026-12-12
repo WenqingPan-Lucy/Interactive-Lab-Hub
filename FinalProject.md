@@ -276,11 +276,14 @@ The initial prototype could:
 
 This prototype helped us confirm that camera input could control physical movement in real time.
 
+<p align="center">
+  <img src="final_project/first1.JPG" width="45%">
+  <img src="final_project/first2.JPG" width="45%">
+  <br>
+  <em>Sunny's first prototype, showing the initial hardware assembly and face-tracking system.</em>
+</p>
 
-**[Insert photo of the first Raspberry Pi, camera, and servo prototype here]**
-
-
-**[Insert early face-tracking demonstration video here]**
+[Watch Sunny's Early Face-Tracking Demonstration Video](https://drive.google.com/file/d/1bL7aRKX7XwEF9L9P6i2K4AtPQKSAtLiV/view?usp=sharing)
 
 
 ### 4.2 First Voice Interaction Prototype
