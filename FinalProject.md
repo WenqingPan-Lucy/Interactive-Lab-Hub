@@ -588,7 +588,9 @@ The final physical design created a more visually balanced sunflower-shaped comp
 | Personality | Mostly reactive | Proactive comments and playful responses |
 | Silence | No special behavior | Context-aware silence reactions |
 | Conversation Ending | Less explicit session control | Dedicated goodbye behavior |
-| Physical Design | Exposed hardware prototype | Sunflower-shaped interactive companion |
+| Physical Appearance | Small paper sunflower disproportionate to the base | Larger fabric sunflower with more balanced proportions |
+| Structural Design | Initial 3D-printed flowerpot with limited internal space and a small opening | Redesigned flowerpot base, top cover, and internal servo support |
+| Cable Management | No dedicated opening for power cables | Dedicated cable opening for easier power connection |
 
 
 ---
