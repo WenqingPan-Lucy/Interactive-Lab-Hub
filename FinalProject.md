@@ -1095,9 +1095,9 @@ The project was developed on a Raspberry Pi 5 using Python.
 
 
 ```bash
-git clone https://github.com/manrongm/Interactive-Lab-Hub.git
+git clone https://github.com/WenqingPan-Lucy/Interactive-Lab-Hub.git
 cd Interactive-Lab-Hub
-git checkout Fall2026
+git checkout WenqingPan_Lab
 cd final_project
 ```
 
