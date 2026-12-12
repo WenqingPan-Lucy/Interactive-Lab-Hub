@@ -550,6 +550,31 @@ We also adjusted microphone sensitivity, conversation timing, gesture cooldowns,
 
 The final system combined computer vision, movement, voice interaction, gesture recognition, and personality into one interactive device.
 
+### Iteration 7 — Refining the Physical Design
+
+**Initial Design**
+
+The initial prototype used a simple paper sunflower and a 3D-printed flowerpot base to test the basic movement and interaction.
+
+**Problem**
+
+The original paper sunflower was too small and looked disproportionate to the flowerpot base. Additionally, the opening in the base was too small, and there was no dedicated opening for the power cables to pass through.
+
+**Improvement**
+
+We replaced the paper sunflower with a larger fabric sunflower and redesigned the custom physical enclosure using Fusion 360 and 3D printing.
+
+The flowerpot base, top cover, and internal servo support were redesigned to better accommodate the electronic components and mechanical movement. We also enlarged the opening and added a dedicated opening for the power cables.
+
+**Reasoning**
+
+We wanted Sunny to feel like a friendly desk companion rather than an exposed electronic prototype. The physical design needed to balance visual appearance, hardware accessibility, and mechanical functionality.
+
+**Result**
+
+The final physical design created a more visually balanced sunflower-shaped companion, with improved hardware integration, better cable management, and a more cohesive appearance.
+
+
 
 ### Summary of Design Changes
 
