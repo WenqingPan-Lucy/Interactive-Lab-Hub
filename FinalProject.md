@@ -1373,10 +1373,11 @@ Sunny was developed collaboratively, with each team member focusing on different
 
 | Team Member | Contributions |
 |---|---|
-| Wenqing Pan | Raspberry Pi hardware, webcam integration, face tracking, servo movement, 3D modeling, and physical assembly. |
-| Mandy Mao | Speech recognition, AI conversation, text-to-speech, gesture recognition, and personality design. |
-| Both Members | Project planning, interaction design, system integration, user testing, iterative improvements, final presentation, and documentation. |
+| **Mandy Mao** | Developed and debugged all Python code. Configured the Raspberry Pi and integrated the webcam, microphone, speaker, and servo motors. Implemented face detection and tracking, pan and tilt control, hand gesture recognition, speech recognition, AI conversation, text-to-speech, conversation memory, and proactive interactions. Integrated and tested the complete hardware-software system. |
+| **Wenqing Pan** | Worked on the physical construction of Sunny, including preparing and 3D printing the flowerpot and structural components, creating the sunflower decoration, and assembling the physical appearance of the final device. |
+| Both Members | Project planning, user testing, final presentation, and documentation. |
 
+---
 ---
 
 ## Description
