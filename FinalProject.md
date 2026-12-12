@@ -72,7 +72,7 @@ A typical interaction looks like this:
 3. Sunny turns toward the user and may start a friendly conversation.
 4. The user waves, and Sunny recognizes the gesture and responds.
 5. The user says "Hey" and asks Sunny a question.
-6. Sunny answers using its AI-generated voice.
+6. Sunny answers using its humanized warm voice.
 7. The user continues talking without repeating the wake word.
 8. If the user becomes quiet, Sunny may make a playful comment.
 9. The user says "Goodbye, Sunny" to end the conversation.
@@ -145,7 +145,7 @@ As the project developed, we changed some of these ideas to focus more on natura
 |---|---|
 | Raspberry Pi 5 | Main computing device that runs Sunny's software. |
 | USB Webcam | Captures images for face detection, tracking, and gesture recognition. |
-| Microphone | Records wake words and user questions. |
+| USB Webcam embedded Microphone | Records wake words and user questions. |
 | USB Speaker | Plays Sunny's AI-generated voice. |
 | Two Servo Motors | Control horizontal rotation and vertical head movement. |
 | SparkFun Pi Servo pHAT v2 | Controls the servo motors through the Raspberry Pi. |
