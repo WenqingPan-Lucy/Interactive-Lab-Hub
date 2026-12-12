@@ -1405,7 +1405,10 @@ Sunny was developed collaboratively, with each team member focusing on different
 | Both Members | Project planning, user testing, final presentation, and documentation. |
 
 ---
----
+## Appendix — Original Project Requirements
+
+<details>
+<summary>Click to view the original project requirements and grading rubric</summary>
 
 ## Description
 
@@ -1478,3 +1481,5 @@ You can and are not required to work in teams. Be clear in documentation who con
 [**RailReady**](https://github.com/KarlVM12/Interactive-Lab-Hub/tree/Fall2025/FinalProject) (Karl Muller) — Helps commuters prepare for their transit journey with real-time status, reminders, and departure alerts. ([video](https://drive.google.com/file/d/1BOdsJX5ugSePaEptHgJ0PKAaXFxyf3lU/view?usp=sharing))
 
 [Here is a list of good final projects from previous classes.](https://github.com/FAR-Lab/Developing-and-Designing-Interactive-Devices/wiki/Previous-Final-Projects)
+
+</details>
