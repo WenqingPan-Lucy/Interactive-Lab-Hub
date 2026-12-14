@@ -946,33 +946,43 @@ These sessions allowed us to evaluate Sunny beyond our own development environme
   <em>Figure: Three participants interacting with Sunny during user testing.</em>
 </p>
 
+[Watch user testing video](https://drive.google.com/file/d/1YL1IRGv6uI9OvboEHbTEQYrSZczPUiFG/view?usp=sharing)
+
 ### 8.3 Observations and User Feedback
 
-The participants provided feedback on different aspects of Sunny, including physical movement, gesture recognition, voice interaction, and personality.
+During testing, participants provided feedback on Sunny's physical movements, voice interaction, and personality. Their comments helped us identify which interactions were engaging and which areas needed improvement.
 
-| Interaction | Participant Feedback and Findings |
-|---|---|
-| **Face Tracking** | A participant found Sunny's ability to follow their movement engaging and felt that it made the sunflower appear more lifelike. |
-| **Gesture Recognition** | A participant described the waving interaction as cute and intuitive, suggesting that hand gestures were an understandable way to communicate with Sunny. |
-| **Voice Interaction** | A participant reported difficulty getting Sunny to hear them in the presence of background noise. This highlighted microphone sensitivity and environmental noise as important limitations. |
-| **Spontaneous Interaction** | A participant enjoyed Sunny's ability to initiate conversations and react to silence, which made the device feel more like a companion. |
-| **Overall Experience** | Feedback suggested that combining movement, voice, and personality helped Sunny feel more expressive than a traditional voice assistant. |
+| Participant | Feedback | Design Response |
+|---|---|---|
+| **Participant 1** | The participant enjoyed how Sunny followed their movements and felt that the physical interaction made the sunflower more lifelike. | This positive feedback supported our decision to keep face tracking as a core interaction feature. |
+| **Participant 2** | The participant liked the waving interaction but noticed that Sunny sometimes had difficulty understanding speech in noisy environments. | We identified microphone sensitivity and background noise as areas for future improvement. |
+| **Participant 3** | During an earlier prototype test, the participant suggested that Sunny should have more personality and occasionally talk on its own instead of only responding to questions. | We developed spontaneous comments, playful silence reactions, and a more expressive personality. See [Iteration 5 — Developing Sunny's Personality](#iteration-5-personality). |
 
-**Participant Feedback**
+**Participant Feedback and Design Insights**
 
 **Participant 1 — Physical Movement**
 
-The participant liked how Sunny followed their movement. They felt that the physical response made the sunflower seem more alive instead of being just a decoration.
+The participant enjoyed how Sunny turned toward them when they moved. They felt that the movement made Sunny seem more alive rather than just being a decoration.
+
+This feedback showed us that physical movement was an important part of Sunny's personality and overall interaction experience.
 
 **Participant 2 — Gesture and Voice Interaction**
 
-The participant found the waving interaction cute and intuitive. However, they also noticed that Sunny sometimes had difficulty hearing speech when background noise was present.
+The participant found the waving feature cute and intuitive. However, they also noticed that Sunny sometimes struggled to recognize speech when background noise was present.
+
+This feedback highlighted the importance of reliable voice input. Our earlier speech-recognition development is documented in [Iteration 1 — Improving Speech Recognition](#iteration-1-speech), while noise sensitivity remains an area for future improvement.
 
 **Participant 3 — Personality and Proactive Interaction**
 
-The participant enjoyed Sunny's personality, especially its spontaneous comments and reactions to silence. They felt that these behaviors made Sunny seem more like a small companion.
+The participant suggested that Sunny should feel less like a traditional assistant and more like a companion with its own personality. They wanted Sunny to occasionally initiate conversations, make playful comments, and react naturally even when the user was not asking a question.
+
+This feedback motivated us to further develop Sunny's personality and introduce proactive interactions.
+
+As described in [Iteration 5 — Developing Sunny's Personality](#iteration-5-personality), we implemented spontaneous talking, playful reactions to silence, and context-aware conversational responses.
 
 *The feedback above is paraphrased from participant comments rather than presented as verbatim quotations.*
+
+---
 
 ### 8.4 Evaluation and Design Implications
 
@@ -1004,30 +1014,33 @@ Although individual features worked during development, the complete experience 
 
 These factors remain important areas for further improvement.
 
-### 8.5 Iterative Design and Next Steps
+---
 
-Throughout the project, we made several technical improvements based on prototype testing and development observations.
+### 8.5 Iterative Design and Response to Feedback
 
-| Earlier Limitation | Improvement During Development |
-|---|---|
-| Local speech recognition struggled with longer questions. | Combined Vosk wake-word detection with OpenAI speech-to-text. |
-| Users needed to repeat the wake word for follow-up questions. | Introduced continuous conversation and short-term memory. |
-| Sunny had limited nonverbal interaction. | Added MediaPipe hand gesture recognition. |
-| Hand movements sometimes interfered with face detection. | Refined gesture handling and recognition timing. |
-| Sunny felt passive between user commands. | Added spontaneous comments and silence reactions. |
+User feedback and prototype testing played an important role in shaping Sunny's interaction design.
 
-Our later testing with participants helped us evaluate these design choices and identify areas that still need work.
+Rather than focusing only on whether individual features worked, we considered how the complete interaction felt from a user's perspective.
 
-**Improvements Informed by User Feedback**
+**Feedback-Driven Design Decisions**
 
-| User Testing Finding | Proposed Improvement |
-|---|---|
-| Background noise made speech recognition less reliable. | Improve microphone input, noise handling, and voice activity detection. |
-| Users responded positively to physical face tracking. | Further refine servo movement to make head tracking smoother. |
-| Users enjoyed spontaneous and playful interactions. | Continue developing context-aware responses while avoiding unnecessary interruptions. |
-| Gesture interaction was intuitive. | Improve gesture recognition consistency across different hand positions and lighting conditions. |
+| Feedback or Observation | Design Decision | Related Iteration |
+|---|---|---|
+| A participant wanted Sunny to initiate conversations and show more personality. | We added spontaneous comments, playful silence reactions, and a more expressive conversational personality. | [Iteration 5 — Personality](#iteration-5-personality) |
+| A participant found face tracking engaging and lifelike. | We retained face tracking as a central part of Sunny's interactive behavior. | Section 4.1 — First Hardware Prototype |
+| A participant experienced difficulty with speech recognition in noisy environments. | We identified microphone sensitivity and noise handling as priorities for future development. | [Iteration 1 — Speech Recognition](#iteration-1-speech) and Section 11.3 — Future Improvements |
 
-These are future improvement directions identified from the evaluation, rather than changes we claim to have completed after testing.
+**Additional Improvements During Development**
+
+We also made several improvements through our own prototype testing, including continuous conversation, gesture recognition, and better system coordination. These changes are described in detail in Section 5 — Design Iterations.
+
+The user testing helped us evaluate these design decisions and understand which improvements had the greatest impact on the interaction experience.
+
+**Further Improvements**
+
+Based on the remaining issues identified during testing, we would prioritize improving microphone input, reducing response delays, and making interactions more consistent across different environments.
+
+---
 
 ### 8.6 User Testing Reflection
 
