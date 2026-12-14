@@ -1127,14 +1127,31 @@ The physical structure consists of three main 3D-printed components: the flowerp
 These files can be used to reproduce Sunny's custom physical structure. Review the printer compatibility and printing settings before fabrication.
 
 
-### 9.4 Software Setup
+### 9.4 Software Setup and Reproduction Guide
 
+This section explains how to set up the Raspberry Pi environment, install the required software, configure the hardware, and run Sunny.
 
-The project was developed on a Raspberry Pi 5 using Python.
+The instructions are based on the final Sunny implementation.
 
+#### Tested Development Environment
 
-**Step 1 — Clone the Repository**
+| Component | Configuration |
+|---|---|
+| Main Computer | Raspberry Pi 5 |
+| Operating System | Raspberry Pi OS, based on Debian 12 (Bookworm) |
+| Python Version | Python 3.11 |
+| Servo Controller | SparkFun Pi Servo pHAT v2 |
+| Servo Communication | I²C |
+| Camera | USB 1080p Webcam |
+| Microphone | USB Webcam Microphone |
+| Speaker | USB Audio Speaker |
+| Speech Recognition | Vosk and OpenAI Speech-to-Text |
+| Gesture Recognition | MediaPipe |
+| Voice Output | OpenAI Text-to-Speech, with eSpeak fallback |
 
+**Step 1 — Clone the GitHub Repository**
+
+Clone the project and switch to the branch containing Sunny's final implementation.
 
 ```bash
 git clone https://github.com/WenqingPan-Lucy/Interactive-Lab-Hub.git
@@ -1143,100 +1160,355 @@ git checkout WenqingPan_Lab
 cd final_project
 ```
 
+**Step 2 — Install System Dependencies**
 
-**Step 2 — Create a Python Virtual Environment**
+Update the Raspberry Pi and install the system packages required for camera detection, audio processing, and I²C communication.
 
+```bash
+sudo apt update
+sudo apt install -y python3-venv python3-pip i2c-tools alsa-utils pipewire-bin espeak-ng opencv-data curl unzip
+```
+
+These packages provide:
+
+- `python3-venv`: Python virtual environments.
+- `i2c-tools`: Communication diagnostics for the servo controller.
+- `alsa-utils`: Microphone recording through `arecord`.
+- `pipewire-bin`: Audio playback through `pw-play`.
+- `espeak-ng`: Backup text-to-speech.
+- `opencv-data`: Haar Cascade files used for face detection.
+- `curl` and `unzip`: Model downloading and extraction.
+
+The face detector requires the following file:
+
+```text
+/usr/share/opencv4/haarcascades/haarcascade_frontalface_default.xml
+```
+
+Confirm that it exists:
+
+```bash
+ls /usr/share/opencv4/haarcascades/haarcascade_frontalface_default.xml
+```
+
+**Step 3 — Enable I²C and Verify the Servo Controller**
+
+Sunny communicates with the SparkFun Pi Servo pHAT through I²C.
+
+Enable I²C through the Raspberry Pi configuration tool:
+
+```bash
+sudo raspi-config
+```
+
+Navigate to:
+
+```text
+Interface Options → I2C → Enable
+```
+
+If prompted, reboot the Raspberry Pi.
+
+After connecting the servo controller, verify that the Raspberry Pi can detect it:
+
+```bash
+sudo i2cdetect -y 1
+```
+
+The SparkFun Servo pHAT should appear at I²C address `0x40`.
+
+Sunny uses two servo channels:
+
+| Channel | Function |
+|---|---|
+| 0 | Horizontal pan — follows the user's face |
+| 1 | Vertical tilt — waking and resting movement |
+
+The current implementation uses these configured angles:
+
+| Parameter | Value |
+|---|---|
+| Pan Center | 90° |
+| Pan Minimum | 40° |
+| Pan Maximum | 180° |
+| Active Tilt | 90° |
+| Resting Tilt | 150° |
+
+These angles are defined in `sunny_wave.py`. Adjust them if the mechanical construction differs.
+
+**Important:** Verify servo power connections and movement limits before running the system. Do not force the servos beyond the physical limits of the sunflower structure.
+
+For board assembly and wiring instructions, see the [SparkFun Pi Servo pHAT v2 Hookup Guide](https://learn.sparkfun.com/tutorials/pi-servo-phat-v2-hookup-guide/).
+
+**Step 4 — Create a Python Virtual Environment**
+
+Create and activate a virtual environment inside the project folder.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-
-**Step 3 — Install Python Dependencies**
-
+Upgrade pip:
 
 ```bash
-python -m pip install openai python-dotenv vosk opencv-python mediapipe
+python -m pip install --upgrade pip
 ```
 
+**Step 5 — Install Python Dependencies**
 
-Install the compatible SparkFun Pi Servo pHAT Python driver separately.
+Install the main Python packages:
 
+```bash
+python -m pip install openai python-dotenv vosk opencv-python mediapipe sparkfun-pi-servo-hat
+```
 
-The Raspberry Pi also needs the audio utilities used by the project, including `arecord`, `pw-play`, and fallback speech synthesis.
+These packages provide:
 
+| Package | Purpose |
+|---|---|
+| `openai` | Speech transcription, AI conversation, and voice synthesis |
+| `python-dotenv` | Loading the OpenAI API key from `.env` |
+| `vosk` | Local wake-word recognition |
+| `opencv-python` | Camera input and face detection |
+| `mediapipe` | Hand gesture recognition |
+| `sparkfun-pi-servo-hat` | Servo control using the SparkFun Pi Servo pHAT |
 
-**Step 4 — Prepare the AI Models**
+The SparkFun library provides the `pi_servo_hat` Python module used in Sunny's source code.
 
+To verify the imports, run:
 
-Download the Vosk small English model and extract it into the project directory:
+```bash
+python -c "import cv2, mediapipe, vosk, openai, dotenv, pi_servo_hat; print('Python dependencies imported successfully')"
+```
 
+For reproducibility, the tested Python environment can also be exported to a `requirements.txt` file:
+
+```bash
+python -m pip freeze > requirements.txt
+```
+
+After reviewing and committing the verified requirements file, future installations can use:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+**Step 6 — Download the Vosk Speech Recognition Model**
+
+Sunny uses the lightweight Vosk English model for wake-word recognition.
+
+Download the official model:
+
+```bash
+curl -fL -o vosk-model-small-en-us-0.15.zip https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip
+```
+
+Extract the model:
+
+```bash
+unzip vosk-model-small-en-us-0.15.zip
+```
+
+The folder should be located at:
 
 ```text
 final_project/
-   vosk-model-small-en-us-0.15/
+    vosk-model-small-en-us-0.15/
 ```
 
+The model must remain in this location because `sunny_wave.py` loads it using the project directory.
 
-Download the MediaPipe gesture recognizer model and save it as:
+Official Vosk models: https://alphacephei.com/vosk/models
 
+**Step 7 — Download the MediaPipe Gesture Recognition Model**
+
+Sunny uses MediaPipe to detect open-palm and waving gestures.
+
+Download the model:
+
+```bash
+curl -fL -o gesture_recognizer.task https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task
+```
+
+Save it directly inside `final_project/`.
+
+The expected file structure is:
 
 ```text
 final_project/
-   gesture_recognizer.task
+    sunny_final.py
+    sunny_wave.py
+    sunny_stt.py
+    sunny_tts.py
+    sunny_social_fixed.py
+    sunny_social_wavefix.py
+    gesturetest.py
+    ai_service.py
+    gesture_recognizer.task
+    vosk-model-small-en-us-0.15/
 ```
 
+The MediaPipe model is used for recognizing hand gestures through the same webcam used for face tracking.
 
-These large model files are not required to be committed to GitHub. They can be downloaded separately.
+Official MediaPipe documentation: https://developers.google.com/edge/mediapipe/solutions/vision/gesture_recognizer
 
+**Step 8 — Configure the OpenAI API Key**
 
-**Step 5 — Configure the OpenAI API Key**
+Sunny uses the OpenAI API for speech transcription, conversational responses, and voice synthesis.
 
+Create a `.env` file inside `final_project/`:
 
-Create a `.env` file in the project directory:
+```bash
+nano .env
+```
 
+Add:
 
 ```dotenv
 OPENAI_API_KEY=your_api_key_here
 ```
 
+Replace `your_api_key_here` with a valid OpenAI API key.
 
-Do not upload the actual `.env` file or API key to GitHub.
+Save and close the file.
 
+The project loads this key using `python-dotenv`.
 
-**Step 6 — Confirm Audio Devices**
+**Security Note:** Never commit `.env` or your actual API key to a public GitHub repository. Add `.env` to `.gitignore`.
 
+**Step 9 — Configure the Microphone and Speaker**
 
-Check available recording and playback devices:
+Connect the webcam and USB speaker to the Raspberry Pi.
 
+Check the available recording devices:
 
 ```bash
 arecord -l
+```
+
+Check the playback devices:
+
+```bash
 aplay -l
 ```
 
+Sunny currently defines the microphone device in `sunny_wave.py`:
 
-Update the microphone device configuration in the appropriate Python module if the device number differs.
+```python
+micdevice = "plughw:2,0"
+```
 
+This is the microphone configuration used during development.
 
-**Step 7 — Run the Logic Tests**
+If your webcam microphone has a different card number, update this value accordingly.
 
+For example, if the microphone appears as Card 1:
+
+```python
+micdevice = "plughw:1,0"
+```
+
+Test the microphone before launching Sunny. The following example assumes the microphone is Card 2:
+
+```bash
+arecord -D plughw:2,0 -f S16_LE -r 16000 -c 1 -d 5 /tmp/sunny_mic_test.wav
+```
+
+Play back the recording:
+
+```bash
+pw-play /tmp/sunny_mic_test.wav
+```
+
+Sunny uses 16 kHz mono audio for its speech recognition pipeline.
+
+The speaker should also be configured as the appropriate audio output device in Raspberry Pi OS.
+
+**Step 10 — Verify the Components**
+
+Before running the complete system, verify that the required hardware and software are available.
+
+Check the webcam:
+
+```bash
+ls /dev/video*
+```
+
+Check the servo controller:
+
+```bash
+sudo i2cdetect -y 1
+```
+
+Check the downloaded AI model files:
+
+```bash
+ls gesture_recognizer.task
+ls vosk-model-small-en-us-0.15
+```
+
+To test hand gesture recognition separately, stop the main Sunny program and run:
+
+```bash
+python gesturetest.py
+```
+
+The camera should not be used by multiple Sunny processes at the same time.
+
+**Step 11 — Run the Software Self-Test**
+
+Sunny includes logic-only tests for conversation control and goodbye detection.
+
+Run:
 
 ```bash
 python sunny_final.py --selftest
 ```
 
+These tests verify software behavior without requiring a live hardware demonstration.
 
-**Step 8 — Run Sunny**
+**Step 12 — Run the Final Sunny System**
 
+Start Sunny with the final demonstration configuration:
 
 ```bash
 SUNNY_SILENCE_SECONDS=5 SUNNY_VOICE_THRESHOLD=300 python -u sunny_final.py --demo
 ```
 
+The configuration sets:
 
-This starts the integrated demo version of Sunny.
+- `SUNNY_SILENCE_SECONDS=5`: Sunny may react after approximately five seconds of conversational silence.
+- `SUNNY_VOICE_THRESHOLD=300`: Voice detection sensitivity for continuous conversation.
+- `--demo`: Enables the integrated demonstration mode with proactive interaction.
+
+During the demonstration, Sunny can:
+
+1. Detect a nearby user and raise its head.
+2. Track the user's face.
+3. Initiate spontaneous conversation.
+4. Recognize an open-palm or waving gesture.
+5. Respond to spoken questions using AI.
+6. Maintain a continuous conversation with short-term memory.
+7. React playfully when the user becomes quiet.
+8. End the conversation when the user says "Goodbye, Sunny."
+
+To stop the program, press `Ctrl+C`.
+
+**Troubleshooting**
+
+| Problem | Possible Solution |
+|---|---|
+| Camera cannot be opened | Check the USB connection and confirm that no other program is using the webcam. |
+| Servo controller is not found | Verify I²C is enabled, check board power, and confirm address `0x40`. |
+| Face detection fails to initialize | Verify that `opencv-data` is installed and the Haar Cascade file exists. |
+| Vosk model not found | Confirm `vosk-model-small-en-us-0.15/` is in the project folder. |
+| Gesture model missing | Confirm `gesture_recognizer.task` was downloaded to the correct directory. |
+| Microphone does not record | Run `arecord -l` and update `micdevice` in `sunny_wave.py`. |
+| Sunny cannot speak | Check the speaker output and verify that `pw-play` works. |
+| AI response fails | Verify the API key, internet connection, and OpenAI API access. |
+| Sunny responds to background noise | Adjust `SUNNY_VOICE_THRESHOLD` according to the recording environment. |
+
 
 
 ### 9.5 Important Configuration Notes
