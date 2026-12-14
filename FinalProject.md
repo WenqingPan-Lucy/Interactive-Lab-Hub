@@ -347,6 +347,7 @@ During development, we revised Sunny's recognition, voice, interaction flow, per
 
 Our goal was not only to add more features, but also to improve the overall interaction experience.
 
+<a id="iteration-1-speech"></a>
 
 ### Iteration 1 — Improving Speech Recognition
 
@@ -485,6 +486,7 @@ We also adjusted gesture timing and cooldown behavior to reduce repeated or unwa
 
 **Relevant Code:** `gesturetest.py`, `sunny_social_wavefix.py`
 
+<a id="iteration-5-personality"></a>
 
 ### Iteration 5 — Developing Sunny's Personality
 
